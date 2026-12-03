@@ -19,6 +19,11 @@ log = logging.getLogger("stopsale")
 
 app = Flask(__name__)
 
+import sys as _sys
+if '/home/society' not in _sys.path: _sys.path.insert(0, '/home/society')
+import adakoy_auth_guard as _auth_guard
+_auth_guard.protect_flask_app(app)
+
 # Config variables
 CONN_STR = os.getenv(
     "DB_CONNECTION_STRING",
